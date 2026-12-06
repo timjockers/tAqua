@@ -20,4 +20,4 @@ Web interface and configuration for the tAqua automated irrigation system.
 
 ## Status
 
-tAqua is currently **under development**. The architecture and individual components are still evolving.
+A first full version of tAqua is now available! Some features are still under developement.
