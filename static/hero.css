@@ -39,3 +39,53 @@
 .background-video::-webkit-media-controls {
     display: none !important;
 }
+
+.video-toggle {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2;
+    display: grid;
+    width: 3.75rem;
+    height: 3.75rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(40, 40, 42, 0.92);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.video-toggle:hover {
+    background: #353537;
+}
+
+.video-toggle:active {
+    transform: scale(0.94);
+    background: #424245;
+}
+
+.video-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.video-toggle__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+}
+
+.video-toggle__icon--pause {
+    display: none;
+}
+
+.video-toggle[data-state="playing"] .video-toggle__icon--play {
+    display: none;
+}
+
+.video-toggle[data-state="playing"] .video-toggle__icon--pause {
+    display: block;
+}
