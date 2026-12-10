@@ -19,18 +19,29 @@
         <link rel="stylesheet" href="static/style.css">
         <link rel="stylesheet" href="static/hero.css">
 
+        <script src="/static/language.js" defer></script>
+
         <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
     </head>
     <body>
         <div class="hero-section">
             <div class="video-overlay">
-                <h1>tAqua Automated Irrigation System - Documentation</h1>
+                <h1>Irrigation. Redefined.</h1>
             </div>
             <video autoplay loop muted playsinline preload="auto" poster="assets/hero/hero_poster.jpg" class="background-video">
                 <source src="assets/hero/hero.mp4" type="video/mp4">
                 <source src="assets/hero/hero.webm" type="video/webm">
                 Your browser does not support this video format.
             </video>
+            <button class="video-toggle" type="button" aria-label="Play background video" title="Play background video" data-state="paused">
+                <svg class="video-toggle__icon video-toggle__icon--play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8.5 5.5c0-1.1 1.2-1.8 2.2-1.2l10.1 6.3a1.65 1.65 0 0 1 0 2.8l-10.1 6.3c-1 .6-2.2-.1-2.2-1.2z"></path>
+                </svg>
+                <svg class="video-toggle__icon video-toggle__icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6.5" y="5" width="4.25" height="14" rx="2.125"></rect>
+                    <rect x="13.25" y="5" width="4.25" height="14" rx="2.125"></rect>
+                </svg>
+            </button>
         </div>
     </body>
 </html>
