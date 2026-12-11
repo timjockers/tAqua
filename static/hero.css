@@ -25,6 +25,19 @@
     margin-top: 50vh;
 }
 
+@media (min-width: 500px) {
+    .video-overlay {
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+
+    .hero-text {
+        margin-top: 0;
+        margin-right: 4rem;
+        margin-bottom: 3rem;
+    }
+}
+
 .background-video {
     position: absolute;
     inset: 0;
