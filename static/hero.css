@@ -21,6 +21,10 @@
     gap: 10px;
 }
 
+.hero-text {
+    margin-top: calc(50vw + 150px);
+}
+
 .background-video {
     position: absolute;
     inset: 0;
