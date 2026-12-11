@@ -19,10 +19,18 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+    pointer-events: none;
 }
 
 .hero-text {
     margin-top: 50vh;
+    color: #f7fbff;
+    font-size: clamp(2rem, 7vw, 5.5rem);
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    text-shadow: 0 0.08em 0.35em rgba(20, 48, 82, 0.55);
 }
 
 @media (min-width: 500px) {
