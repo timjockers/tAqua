@@ -33,6 +33,25 @@
     text-shadow: 0 0.08em 0.35em rgba(20, 48, 82, 0.55);
 }
 
+.hero-left {
+    position: absolute;
+    top: 2rem;
+    left: 50%;
+    width: clamp(10rem, 45vw, 16rem);
+    height: auto;
+    transform: translateX(-50%);
+}
+
+@media (min-width: 750px) {
+    .hero-left {
+        top: auto;
+        left: 4rem;
+        bottom: 2rem;
+        width: clamp(10rem, 18vw, 16rem);
+        transform: none;
+    }
+}
+
 @media (min-width: 500px) {
     .video-overlay {
         align-items: flex-end;
