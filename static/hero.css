@@ -37,17 +37,23 @@
     position: absolute;
     top: 2rem;
     left: 50%;
-    width: clamp(10rem, 45vw, 16rem);
-    height: auto;
+    margin: 0;
+    color: #f7fbff;
+    font-size: clamp(2.5rem, 12vw, 5rem);
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    text-shadow: 0 0.08em 0.35em rgba(20, 48, 82, 0.55);
     transform: translateX(-50%);
 }
 
 @media (min-width: 750px) {
     .hero-left {
-        top: auto;
+        top: 2rem;
         left: 4rem;
-        bottom: 2rem;
-        width: clamp(10rem, 18vw, 16rem);
+        bottom: auto;
+        font-size: clamp(3rem, 6vw, 5.5rem);
         transform: none;
     }
 }
