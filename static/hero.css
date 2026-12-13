@@ -48,6 +48,13 @@
     transform: translateX(-50%);
 }
 
+.hero-left__small-t {
+    display: inline-block;
+    font-size: 0.8em;
+    line-height: 1;
+    transform: translateX(-0.1em);
+}
+
 @media (min-width: 750px) {
     .hero-left {
         top: 2rem;
