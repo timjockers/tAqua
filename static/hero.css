@@ -1,7 +1,7 @@
 .hero-section {
     position: relative;
     width: 100vw;
-    height: calc(100vh - 50px);
+    height: 100vh;
     overflow: hidden;
 
     margin: 0;
