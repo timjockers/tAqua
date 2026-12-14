@@ -1,8 +1,18 @@
 const heroVideo = document.querySelector(".background-video");
 const heroPoster = document.querySelector(".hero-poster");
+const heroFade = document.querySelector(".hero-fade");
 const videoToggle = document.querySelector(".video-toggle");
 let playbackStarted = false;
 let fallbackTimer;
+
+const updateHeroFade = () => {
+    const fadeProgress = Math.min(window.scrollY / window.innerHeight, 1);
+    heroFade.style.opacity = String(fadeProgress);
+};
+
+window.addEventListener("scroll", updateHeroFade, { passive: true });
+window.addEventListener("resize", updateHeroFade);
+updateHeroFade();
 
 const updateVideoToggle = () => {
     const isPaused = heroVideo.paused;
