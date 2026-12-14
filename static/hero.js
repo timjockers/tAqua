@@ -6,7 +6,7 @@ let playbackStarted = false;
 let fallbackTimer;
 
 const updateHeroFade = () => {
-    const fadeProgress = Math.min(window.scrollY / window.innerHeight, 1);
+    const fadeProgress = Math.min(window.scrollY / (window.innerHeight * 0.5), 1);
     heroFade.style.opacity = String(fadeProgress);
 };
 
