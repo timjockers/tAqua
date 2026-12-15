@@ -4,13 +4,28 @@ const heroFade = document.querySelector(".hero-fade");
 const videoToggle = document.querySelector(".video-toggle");
 let playbackStarted = false;
 let fallbackTimer;
+let lastScrollY = window.scrollY;
 
 const updateHeroFade = () => {
     const fadeProgress = Math.min(window.scrollY / (window.innerHeight * 0.5), 1);
     heroFade.style.opacity = String(fadeProgress);
 };
 
-window.addEventListener("scroll", updateHeroFade, { passive: true });
+window.addEventListener("scroll", () => {
+    updateHeroFade();
+
+    if (window.scrollY < lastScrollY && !heroVideo.paused) {
+        heroVideo.pause();
+    }
+
+    if (window.scrollY === 0 && heroVideo.paused) {
+        heroVideo.hidden = false;
+        schedulePosterFallback();
+        heroVideo.play().catch(showPoster);
+    }
+
+    lastScrollY = window.scrollY;
+}, { passive: true });
 window.addEventListener("resize", updateHeroFade);
 updateHeroFade();
 
