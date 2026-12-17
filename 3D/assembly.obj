@@ -1,6 +1,6 @@
 # Blender 4.5.8 LTS
 # www.blender.org
-mtllib 03.mtl
+mtllib assembly.mtl
 o 49
 v 13.205234 -0.250000 13.733434
 v 13.171170 -0.250000 13.721870
