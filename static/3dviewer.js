@@ -39,20 +39,24 @@ try {
     controls.dampingFactor = 0.07;
     controls.minDistance = 3;
     controls.maxDistance = 18;
-    controls.maxPolarAngle = Math.PI * 0.48;
     controls.screenSpacePanning = true;
 
-    scene.add(new THREE.HemisphereLight(0xddefff, 0x34343a, 2));
+    scene.add(new THREE.HemisphereLight(0xddefff, 0x77777d, 2.8));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(5, 8, 7);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x78b2f5, 2);
-    rimLight.position.set(-6, 3, -5);
-    scene.add(rimLight);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    fillLight.position.set(-5, 2, 6);
+    scene.add(fillLight);
+
+    const reflectedLight = new THREE.DirectionalLight(0x78b2f5, 0.35);
+    reflectedLight.position.set(-6, 3, -5);
+    scene.add(reflectedLight);
 } catch (error) {
     showStatus(error instanceof Error ? error.message : 'Unable to start the 3D viewer.', true);
     throw error;
