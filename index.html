@@ -22,8 +22,8 @@
         <script type="importmap">
             {
                 "imports": {
-                    "three": "https://unpkg.com",
-                    "three/addons/": "https://unpkg.com"
+                    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
                 }
             }
         </script>
@@ -58,8 +58,8 @@
             </button>
         </div>
 
-        <div class="content">
-            <div class="link-area">
+        <main class="content">
+            <section class="link-area" aria-label="Project repositories">
                 <a class="project-link" href="https://github.com/timjockers/tAqua_Daemon" target="_blank" rel="noopener noreferrer">
                     <span class="project-link__copy">
                         <span class="project-link__label">Hardware &amp; Logic</span>
@@ -78,10 +78,26 @@
                         <path d="M5 12h14M13 6l6 6-6 6"></path>
                     </svg>
                 </a>
-            </div>
-            <div class="3d-viewport">
-                <script type="module" src="static/3dviewer.js"></script>
-            </div>
-        </div>
+            </section>
+
+            <section class="model-section" aria-labelledby="model-title">
+                <div class="model-section__intro">
+                    <div>
+                        <p class="model-section__eyebrow">3D assembly</p>
+                        <h2 id="model-title">Explore the tAqua controller</h2>
+                    </div>
+                    <button class="model-reset" type="button" id="model-reset" disabled>Reset view</button>
+                </div>
+                <div class="model-viewer" id="assembly-viewer">
+                    <div class="model-viewer__status" role="status" aria-live="polite">
+                        <span class="model-viewer__spinner" aria-hidden="true"></span>
+                        <span>Loading 3D assembly...</span>
+                    </div>
+                    <noscript>This 3D assembly viewer requires JavaScript.</noscript>
+                </div>
+                <p class="model-section__hint">Drag to rotate &middot; Scroll or pinch to zoom &middot; Right-drag to pan</p>
+            </section>
+        </main>
+        <script type="module" src="static/3dviewer.js"></script>
     </body>
 </html>
