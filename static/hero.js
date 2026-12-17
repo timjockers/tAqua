@@ -4,26 +4,27 @@ const heroFade = document.querySelector(".hero-fade");
 const videoToggle = document.querySelector(".video-toggle");
 let playbackStarted = false;
 let fallbackTimer;
-let lastScrollY = window.scrollY;
 let playbackBlocked = false;
+let playRequestPending = false;
 
 const updateHeroFade = () => {
     const fadeProgress = Math.min(window.scrollY / (window.innerHeight * 0.5), 1);
     heroFade.style.opacity = String(fadeProgress);
 };
 
+const PLAY_PAUSE_THRESHOLD = 5;
+
 window.addEventListener("scroll", () => {
     updateHeroFade();
 
-    if (window.scrollY < lastScrollY && !heroVideo.paused) {
+    if (window.scrollY > PLAY_PAUSE_THRESHOLD && !heroVideo.paused) {
         heroVideo.pause();
     }
 
-    if (window.scrollY === 0 && heroVideo.paused && !playbackBlocked) {
+    if (window.scrollY <= PLAY_PAUSE_THRESHOLD && heroVideo.paused && !playbackBlocked) {
         playHeroVideo();
     }
 
-    lastScrollY = window.scrollY;
 }, { passive: true });
 window.addEventListener("resize", updateHeroFade);
 updateHeroFade();
@@ -66,8 +67,10 @@ const schedulePosterFallback = () => {
 
 const playHeroVideo = async (userGesture = false) => {
     if (playbackBlocked && !userGesture) return;
+    if (playRequestPending && !userGesture) return;
 
     if (userGesture) playbackBlocked = false;
+    playRequestPending = true;
     heroVideo.hidden = false;
     schedulePosterFallback();
 
@@ -78,6 +81,8 @@ const playHeroVideo = async (userGesture = false) => {
         if (error?.name !== "NotAllowedError") {
             console.error("Could not start hero video playback.", error);
         }
+    } finally {
+        playRequestPending = false;
     }
 };
 
