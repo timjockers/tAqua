@@ -27,7 +27,7 @@ try {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.12;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.setAttribute('aria-label', 'Interactive 3D model of the tAqua assembly');
@@ -41,8 +41,8 @@ try {
     controls.maxDistance = 18;
     controls.screenSpacePanning = true;
 
-    scene.add(new THREE.HemisphereLight(0xddefff, 0x77777d, 2.8));
-    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    scene.add(new THREE.HemisphereLight(0xddefff, 0xb9bbc0, 3.4));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(5, 8, 7);
@@ -54,7 +54,11 @@ try {
     fillLight.position.set(-5, 2, 6);
     scene.add(fillLight);
 
-    const reflectedLight = new THREE.DirectionalLight(0x78b2f5, 0.35);
+    const undersideLight = new THREE.DirectionalLight(0xffffff, 0.95);
+    undersideLight.position.set(1, -7, 4);
+    scene.add(undersideLight);
+
+    const reflectedLight = new THREE.DirectionalLight(0x78b2f5, 0.25);
     reflectedLight.position.set(-6, 3, -5);
     scene.add(reflectedLight);
 } catch (error) {
@@ -120,12 +124,6 @@ mtlLoader.load(
                     }
                 });
                 scene.add(object);
-
-                const grid = new THREE.GridHelper(12, 24, 0x78b2f5, 0x55575d);
-                grid.position.y = groundY;
-                grid.material.opacity = 0.28;
-                grid.material.transparent = true;
-                scene.add(grid);
 
                 const ground = new THREE.Mesh(
                     new THREE.CircleGeometry(6.5, 64),
