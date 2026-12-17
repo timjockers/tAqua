@@ -39,7 +39,8 @@ try {
     controls.dampingFactor = 0.07;
     controls.minDistance = 3;
     controls.maxDistance = 18;
-    controls.screenSpacePanning = true;
+    controls.enablePan = false;
+    controls.enableZoom = false;
 
     scene.add(new THREE.HemisphereLight(0xddefff, 0xb9bbc0, 3.4));
     scene.add(new THREE.AmbientLight(0xffffff, 0.95));
