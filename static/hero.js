@@ -21,7 +21,7 @@ window.addEventListener("scroll", () => {
     if (window.scrollY === 0 && heroVideo.paused) {
         heroVideo.hidden = false;
         schedulePosterFallback();
-        heroVideo.play().catch(showPoster);
+        playHeroVideo();
     }
 
     lastScrollY = window.scrollY;
@@ -70,7 +70,9 @@ const playHeroVideo = async () => {
         await heroVideo.play();
     } catch (error) {
         showPoster();
-        console.error("Could not start hero video playback.", error);
+        if (error?.name !== "NotAllowedError") {
+            console.error("Could not start hero video playback.", error);
+        }
     }
 };
 
