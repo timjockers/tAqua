@@ -5,6 +5,7 @@ const videoToggle = document.querySelector(".video-toggle");
 let playbackStarted = false;
 let fallbackTimer;
 let lastScrollY = window.scrollY;
+let playbackBlocked = false;
 
 const updateHeroFade = () => {
     const fadeProgress = Math.min(window.scrollY / (window.innerHeight * 0.5), 1);
@@ -18,9 +19,7 @@ window.addEventListener("scroll", () => {
         heroVideo.pause();
     }
 
-    if (window.scrollY === 0 && heroVideo.paused) {
-        heroVideo.hidden = false;
-        schedulePosterFallback();
+    if (window.scrollY === 0 && heroVideo.paused && !playbackBlocked) {
         playHeroVideo();
     }
 
@@ -38,14 +37,17 @@ const updateVideoToggle = () => {
     videoToggle.dataset.state = isPaused ? "paused" : "playing";
 };
 
-const showPoster = () => {
+const showPoster = (blockPlayback = true) => {
+    if (blockPlayback) playbackBlocked = true;
     playbackStarted = false;
+    clearTimeout(fallbackTimer);
     heroVideo.hidden = true;
     heroPoster.hidden = false;
     updateVideoToggle();
 };
 
 const showVideo = () => {
+    if (playbackBlocked || heroVideo.paused) return;
     playbackStarted = true;
     clearTimeout(fallbackTimer);
     heroVideo.hidden = false;
@@ -62,7 +64,10 @@ const schedulePosterFallback = () => {
     }, 2000);
 };
 
-const playHeroVideo = async () => {
+const playHeroVideo = async (userGesture = false) => {
+    if (playbackBlocked && !userGesture) return;
+
+    if (userGesture) playbackBlocked = false;
     heroVideo.hidden = false;
     schedulePosterFallback();
 
@@ -78,7 +83,7 @@ const playHeroVideo = async () => {
 
 videoToggle?.addEventListener("click", () => {
     if (heroVideo.paused) {
-        playHeroVideo();
+        playHeroVideo(true);
     } else {
         heroVideo.pause();
     }
@@ -87,7 +92,7 @@ videoToggle?.addEventListener("click", () => {
 heroVideo.addEventListener("play", updateVideoToggle);
 heroVideo.addEventListener("pause", updateVideoToggle);
 heroVideo.addEventListener("playing", showVideo);
-heroVideo.addEventListener("error", showPoster);
+heroVideo.addEventListener("error", () => showPoster());
 updateVideoToggle();
 
 schedulePosterFallback();
