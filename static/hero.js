@@ -30,6 +30,7 @@ window.addEventListener("resize", updateHeroFade);
 updateHeroFade();
 
 const updateVideoToggle = () => {
+    if (!videoToggle) return;
     const isPaused = heroVideo.paused;
     const label = `${isPaused ? "Play" : "Pause"} background video`;
     videoToggle.setAttribute("aria-label", label);
@@ -38,6 +39,7 @@ const updateVideoToggle = () => {
 };
 
 const showPoster = () => {
+    playbackStarted = false;
     heroVideo.hidden = true;
     heroPoster.hidden = false;
     updateVideoToggle();
@@ -54,22 +56,27 @@ const showVideo = () => {
 const schedulePosterFallback = () => {
     clearTimeout(fallbackTimer);
     fallbackTimer = setTimeout(() => {
-        if (!playbackStarted) {
+        if (!playbackStarted && heroVideo.paused) {
             showPoster();
         }
     }, 2000);
 };
 
-videoToggle.addEventListener("click", async () => {
+const playHeroVideo = async () => {
+    heroVideo.hidden = false;
+    schedulePosterFallback();
+
+    try {
+        await heroVideo.play();
+    } catch (error) {
+        showPoster();
+        console.error("Could not start hero video playback.", error);
+    }
+};
+
+videoToggle?.addEventListener("click", () => {
     if (heroVideo.paused) {
-        heroVideo.hidden = false;
-        schedulePosterFallback();
-        try {
-            await heroVideo.play();
-        } catch (error) {
-            showPoster();
-            console.error("Could not start hero video playback.", error);
-        }
+        playHeroVideo();
     } else {
         heroVideo.pause();
     }
@@ -82,4 +89,4 @@ heroVideo.addEventListener("error", showPoster);
 updateVideoToggle();
 
 schedulePosterFallback();
-heroVideo.play().catch(showPoster);
+playHeroVideo();
